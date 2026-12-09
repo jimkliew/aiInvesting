@@ -33,7 +33,7 @@ class Universe:
         return [*self.tickers, self.benchmark] if self.benchmark not in self.tickers else list(self.tickers)
 
     @classmethod
-    def quick(cls) -> "Universe":
+    def quick(cls) -> Universe:
         return cls(tickers=list(QUICK_TICKERS), seasons=2)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,7 +79,7 @@ class Params(dict):
     """A dict with range-checked assignment for the lever-adjustable keys."""
 
     @classmethod
-    def defaults(cls) -> "Params":
+    def defaults(cls) -> Params:
         return cls({k: (dict(v) if isinstance(v, dict) else v) for k, v in DEFAULT_PARAMS.items()})
 
     def validate_set(self, name: str, value: Any) -> Any:

@@ -151,7 +151,7 @@ def main(out="docs/architecture.png"):
     fig.savefig(out, dpi=150, bbox_inches="tight", facecolor="white")
     print(out)
     # the two halves on their own, for slides
-    stem = out[:-4] if out.endswith(".png") else out
+    stem = out.removesuffix(".png")
     f1 = plt.figure(figsize=(16, 11.2), dpi=150, facecolor="white")
     draw_parts(f1.add_subplot(111))
     f1.savefig(stem + "_parts.png", dpi=150, bbox_inches="tight", facecolor="white")

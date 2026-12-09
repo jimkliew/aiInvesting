@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import json
 import threading
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass
@@ -29,7 +30,7 @@ class Event:
         return json.dumps(asdict(self), default=str)
 
     @classmethod
-    def from_json(cls, line: str) -> "Event":
+    def from_json(cls, line: str) -> Event:
         d = json.loads(line)
         return cls(**{k: d.get(k) for k in cls.__dataclass_fields__})
 
@@ -72,7 +73,7 @@ class EventBus:
             if not _transient:
                 self.seq += 1
             ev = Event(
-                ts=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                ts=datetime.now(UTC).isoformat(timespec="milliseconds"),
                 seq=0 if _transient else self.seq,
                 campaign=self.campaign,
                 season=self.season,

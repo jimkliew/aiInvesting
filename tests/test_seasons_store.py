@@ -1,5 +1,4 @@
 import pandas as pd
-import pytest
 
 from aitrader.seasons import calendar, rebalance_dates, trim_to_data
 from aitrader.store import RunStore

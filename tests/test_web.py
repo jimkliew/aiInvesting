@@ -1,11 +1,10 @@
-import json
 
 import pytest
 from fastapi.testclient import TestClient
 
 from aitrader.web.server import create_app
-from tests.test_orchestrator import _run, default_responses
 from tests.fakes import FakeLLM
+from tests.test_orchestrator import _run, default_responses
 
 
 @pytest.fixture

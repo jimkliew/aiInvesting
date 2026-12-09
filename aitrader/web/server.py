@@ -4,7 +4,6 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
-import time
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +13,6 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
 from .. import prompts
-from ..backtest.strategies import tradeable
 from ..config import Universe, load_universe
 from ..data.manifest import read_manifest
 from ..events import Event, EventBus, read_trace
@@ -303,7 +301,7 @@ def create_app(runs_dir: str = "runs", data_dir: str = "data", model: str = "qwe
                     try:
                         data = await asyncio.wait_for(q.get(), timeout=15)
                         yield f"data: {data}\n\n"
-                    except asyncio.TimeoutError:
+                    except TimeoutError:
                         yield ": keepalive\n\n"
             finally:
                 st.queues.discard(q)

@@ -1,7 +1,13 @@
 import numpy as np
 import pandas as pd
 
-from aitrader.data import check_quality, compute_features, feature_catalog, snapshot, write_manifest
+from aitrader.data import (
+    check_quality,
+    compute_features,
+    feature_catalog,
+    snapshot,
+    write_manifest,
+)
 from aitrader.data.manifest import prices_hash
 from aitrader.data.quality import clean
 
@@ -50,6 +56,7 @@ def test_manifest_hash_stable(prices, tmp_path):
 
 def test_cache_refetches_when_start_not_covered(tmp_path, monkeypatch):
     import pandas as pd
+
     from aitrader.data import fetch
     calls = []
 

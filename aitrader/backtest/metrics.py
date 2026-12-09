@@ -12,7 +12,7 @@ PERIODS = 252
 
 def metrics(result: Result, periods: int = PERIODS) -> Metrics:
     pnl = result.pnl.astype(float)
-    n = int(len(pnl))
+    n = len(pnl)
     if n == 0:
         return Metrics(total_return=0, cagr=0, vol=0, sharpe=0, sortino=0, max_dd=0, calmar=0,
                        turnover=0, hit_rate=0, n_days=0)

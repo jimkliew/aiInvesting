@@ -61,7 +61,7 @@ def test_levers_apply_and_revert(tmp_runs):
         apply(st, Recommendation(lever="set_param", target="cost_bps", change="1", rationale="r"), 1)
     c2 = apply(st, Recommendation(lever="set_param", target="desk.max_weight", change="25%", rationale="r"), 1)
     assert st.params["desk.max_weight"] == 0.25 and c2["before"] == 0.30 and c2["after"] == 0.25
-    c3 = apply(st, Recommendation(lever="set_family_focus", target="idea", change="emphasise trend, volatility; avoid mean reversion", rationale="r"), 1)
+    apply(st, Recommendation(lever="set_family_focus", target="idea", change="emphasise trend, volatility; avoid mean reversion", rationale="r"), 1)
     assert st.params["family_focus"] == {"emphasise": ["trend", "volatility"], "avoid": ["mean_reversion"]}
     apply(st, Recommendation(lever="retire_strategy", target="sma_cross", change="", rationale="r"), 1)
     assert st.kept() == []
