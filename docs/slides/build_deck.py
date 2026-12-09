@@ -3,16 +3,17 @@ Regenerate: python docs/slides/build_deck.py TEMPLATE.pptx out_v1.2.pptx docs/sl
 The TEMPLATE is any deck using the same style kit; its original slides are dropped for the standalone output.
 Usage: build_deck.py TEMPLATE OUT_V12 OUT_STANDALONE SHOTS_DIR
 """
-import sys, math, copy
-from pptx import Presentation
-from pptx.util import Inches, Pt, Emu
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 import json
+import math
+import sys
 from pathlib import Path
 
 from PIL import Image
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
 
 TEMPLATE, OUT_V12, OUT_SOLO, SHOTS = sys.argv[1:5]
 RUN_DIR = sys.argv[5] if len(sys.argv) > 5 else None
@@ -417,7 +418,7 @@ def build_section(prs, n0):
         meta = json.loads((Path(RUN_DIR) / "campaign.json").read_text()) if (Path(RUN_DIR) / "campaign.json").exists() else {}
         nb = [json.loads(l) for l in (Path(RUN_DIR) / "notebook.jsonl").read_text().splitlines() if l.strip()] if (Path(RUN_DIR) / "notebook.jsonl").exists() else []
         cl = [json.loads(l) for l in (Path(RUN_DIR) / "changelog.jsonl").read_text().splitlines() if l.strip()] if (Path(RUN_DIR) / "changelog.jsonl").exists() else []
-        cum = lambda k: (eval("*".join(str(1 + (r.get(k) or 0)) for r in tr)) - 1) if tr else 0
+        cum = lambda k: (math.prod(1 + (r.get(k) or 0) for r in tr) - 1) if tr else 0
         beat = sum(1 for r in tr if (r.get("team") or 0) > (r.get("spy") or 0))
         s = base(prs, n, "What actually happened: the first full run", f"{len(tr)} quarterly seasons, {meta.get('model', 'qwen3:8b')}, one momentum persona, coach on, Oct 23, 2026",
                  "Out of sample, season by season. Read it as a measurement of the loop, not as a verdict on AI trading.",

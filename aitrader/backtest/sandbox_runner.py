@@ -22,7 +22,8 @@ def main(d: Path) -> None:
     prices = pd.read_parquet(d / "prices.parquet")
     features = {p.stem: pd.read_parquet(p) for p in sorted((d / "features").glob("*.parquet"))}
     ns = {"pd": pd, "np": np, "__builtins__": SAFE_BUILTINS}
-    exec(compile(code, "<strategy>", "exec"), ns)
+    # Intentional: runs agent-written strategy code in an isolated subprocess with whitelisted builtins.
+    exec(compile(code, "<strategy>", "exec"), ns)  # noqa: S102  # nosec B102  # nosemgrep: python.lang.security.audit.exec-detected.exec-detected
     fn = ns.get("generate_signals")
     if fn is None:
         raise RuntimeError("generate_signals is not defined")
