@@ -1,12 +1,9 @@
-import json
 
-import pytest
 
 from aitrader.config import Universe
 from aitrader.events import EventBus
 from aitrader.orchestrator import Controls, Orchestrator
 from aitrader.store import RunStore
-from tests.conftest import make_prices
 from tests.fakes import FakeLLM
 
 SMA_CODE = (

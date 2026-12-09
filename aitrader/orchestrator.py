@@ -18,9 +18,8 @@ from .agents.data_agent import run_data_agent
 from .agents.idea_agent import propose
 from .agents.review_agent import ReviewPacket, best_worst, coach
 from .agents.trader_agent import decide
-from .backtest.lookahead import lookahead_check
 from .backtest.engine import at_cadence
-from .backtest.metrics import metrics
+from .backtest.lookahead import lookahead_check
 from .backtest.sandbox import Rejected, check_source, run_strategy
 from .backtest.scorer import score_season, window_metrics
 from .backtest.selector import select

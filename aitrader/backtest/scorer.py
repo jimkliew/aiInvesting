@@ -67,7 +67,7 @@ def score_season(prices: pd.DataFrame, features: dict[str, pd.DataFrame], season
     info = book_info or {}
     return {
         "season": season.n, "label": season.label, "start": str(start.date()), "end": str(end.date()),
-        "partial": bool(getattr(season, "partial", False)), "n_days": int(len(team_pnl)),
+        "partial": bool(getattr(season, "partial", False)), "n_days": len(team_pnl),
         "team": m_team.model_dump(), "book": m_book.model_dump(), "desk": m_desk.model_dump(), "spy": m_spy.model_dump(),
         "baselines": baselines, "daily": daily_rows,
         "book_name": info.get("name"), "book_val_sharpe": info.get("val_sharpe"), "book_fallback": info.get("fallback", False),

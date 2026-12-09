@@ -7,8 +7,9 @@ error fed back (practice P3). chat_with_tools(): the bounded tool loop
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from types import SimpleNamespace
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel
 
